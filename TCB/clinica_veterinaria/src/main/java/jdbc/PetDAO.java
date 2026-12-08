@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.sql.Types;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Pet;
 
 public class PetDAO {
@@ -31,9 +32,9 @@ public class PetDAO {
             stmt.setInt(9, pet.getIdCliente());
 
             stmt.executeUpdate();
-            System.out.println("Pet cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Pet cadastrado com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar pet: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cadastrar o pet. Verifique se o ID do cliente existe.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -60,23 +61,9 @@ public class PetDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar pets: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados dos pets.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (Pet pet : buscarTodos()) {
-            System.out.println("ID: " + pet.getIdPet());
-            System.out.println("Nome: " + pet.getNome());
-            System.out.println("Espécie: " + pet.getEspecie());
-            System.out.println("Raça: " + pet.getRaca());
-            System.out.println("Idade estimada: " + pet.getIdadeEstimada() + " " + pet.getUnidadeIdade());
-            System.out.println("Sexo: " + pet.getSexo());
-            System.out.println("Peso estimado: " + pet.getPesoEstimado());
-            System.out.println("ID do cliente: " + pet.getIdCliente());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Pet pet) {
@@ -100,12 +87,12 @@ public class PetDAO {
             stmt.setInt(10, pet.getIdPet());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Pet atualizado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Pet atualizado com sucesso!");
             } else {
-                System.out.println("Pet não encontrado.");
+                JOptionPane.showMessageDialog(null, "Pet não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar pet: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar os dados do pet. Verifique se o ID do cliente existe.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -116,12 +103,12 @@ public class PetDAO {
 
             stmt.setInt(1, idPet);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Pet excluído com sucesso!");
+                JOptionPane.showMessageDialog(null, "Pet excluído com sucesso!");
             } else {
-                System.out.println("Pet não encontrado.");
+                JOptionPane.showMessageDialog(null, "Pet não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir pet (possui consultas vinculadas): " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir o pet, pois ainda há consultas vinculadas a ele.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

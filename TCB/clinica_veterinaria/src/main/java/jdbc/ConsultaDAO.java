@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Consulta;
 
 public class ConsultaDAO {
@@ -26,9 +27,9 @@ public class ConsultaDAO {
             stmt.setInt(9, consulta.getIdVeterinario());
 
             stmt.executeUpdate();
-            System.out.println("Consulta cadastrada com sucesso!");
+            JOptionPane.showMessageDialog(null, "Consulta agendada com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar consulta: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível agendar a consulta. Verifique se o ID do pet e do veterinário existem.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -54,51 +55,9 @@ public class ConsultaDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar consultas: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados das consultas.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public List<Consulta> buscarPorPet(int idPet) {
-        List<Consulta> lista = new ArrayList<>();
-        String sql = "SELECT * FROM consulta WHERE id_pet = ?";
-        try (Connection conexao = Conexao.getInstancia().conectar();
-             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setInt(1, idPet);
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    lista.add(new Consulta(
-                            rs.getInt("id_consulta"),
-                            rs.getDate("data").toLocalDate(),
-                            rs.getTime("horario").toLocalTime(),
-                            rs.getString("motivo"),
-                            rs.getString("observacoes"),
-                            rs.getString("diagnostico"),
-                            rs.getString("prescricao"),
-                            rs.getString("status"),
-                            rs.getInt("id_pet"),
-                            rs.getInt("id_veterinario")
-                    ));
-                }
-            }
-        } catch (SQLException e) {
-            System.out.println("Erro ao consultar histórico do pet: " + e.getMessage());
-        }
-        return lista;
-    }
-
-    public void listar() {
-        for (Consulta consulta : buscarTodos()) {
-            System.out.println("ID: " + consulta.getIdConsulta());
-            System.out.println("Data: " + consulta.getData());
-            System.out.println("Horário: " + consulta.getHorario());
-            System.out.println("Motivo: " + consulta.getMotivo());
-            System.out.println("Status: " + consulta.getStatus());
-            System.out.println("ID do pet: " + consulta.getIdPet());
-            System.out.println("ID do veterinário: " + consulta.getIdVeterinario());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Consulta consulta) {
@@ -118,12 +77,12 @@ public class ConsultaDAO {
             stmt.setInt(10, consulta.getIdConsulta());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Consulta atualizada com sucesso!");
+                JOptionPane.showMessageDialog(null, "Consulta atualizada com sucesso!");
             } else {
-                System.out.println("Consulta não encontrada.");
+                JOptionPane.showMessageDialog(null, "Consulta não encontrada.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar consulta: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar a consulta. Verifique os dados informados.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -134,12 +93,12 @@ public class ConsultaDAO {
 
             stmt.setInt(1, idConsulta);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Consulta cancelada com sucesso!");
+                JOptionPane.showMessageDialog(null, "Consulta cancelada com sucesso!");
             } else {
-                System.out.println("Consulta não encontrada.");
+                JOptionPane.showMessageDialog(null, "Consulta não encontrada.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao cancelar consulta: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cancelar a consulta.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -150,12 +109,12 @@ public class ConsultaDAO {
 
             stmt.setInt(1, idConsulta);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Consulta excluída com sucesso!");
+                JOptionPane.showMessageDialog(null, "Consulta excluída com sucesso!");
             } else {
-                System.out.println("Consulta não encontrada.");
+                JOptionPane.showMessageDialog(null, "Consulta não encontrada.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir consulta: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir a consulta.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

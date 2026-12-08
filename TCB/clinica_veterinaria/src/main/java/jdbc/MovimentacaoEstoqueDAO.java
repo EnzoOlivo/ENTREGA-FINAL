@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.MovimentacaoEstoque;
 
 public class MovimentacaoEstoqueDAO {
@@ -23,7 +24,7 @@ public class MovimentacaoEstoqueDAO {
                     if (rs.next()) {
                         estoqueAtual = rs.getInt("quantidade_estoque");
                     } else {
-                        System.out.println("Erro: Produto não encontrado!");
+                        JOptionPane.showMessageDialog(null, "Produto não encontrado!", "Erro", JOptionPane.ERROR_MESSAGE);
                         return;
                     }
                 }
@@ -34,8 +35,7 @@ public class MovimentacaoEstoqueDAO {
                 novoEstoque = estoqueAtual + mov.getQuantidade();
             } else if (mov.getTipo().equalsIgnoreCase("SAIDA") || mov.getTipo().equalsIgnoreCase("SAÍDA")) {
                 if (mov.getQuantidade() > estoqueAtual) {
-                    System.out.println("Erro: Quantidade de saída (" + mov.getQuantidade()
-                            + ") é maior que o estoque disponível (" + estoqueAtual + ")!");
+                    JOptionPane.showMessageDialog(null, "Não foi possível registrar a saída. Estoque disponível: " + estoqueAtual + ".", "Erro", JOptionPane.ERROR_MESSAGE);
                     return;
                 }
                 novoEstoque = estoqueAtual - mov.getQuantidade();
@@ -56,10 +56,10 @@ public class MovimentacaoEstoqueDAO {
                 stmtUpdate.executeUpdate();
             }
 
-            System.out.println("Movimentação registrada e estoque atualizado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Movimentação registrada e estoque atualizado com sucesso!");
 
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar movimentação: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível registrar a movimentação. Verifique se o ID do produto existe.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -81,43 +81,9 @@ public class MovimentacaoEstoqueDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar movimentações: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados das movimentações.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (MovimentacaoEstoque m : buscarTodos()) {
-            System.out.println("ID: " + m.getIdMovimentacao());
-            System.out.println("Tipo: " + m.getTipo());
-            System.out.println("Quantidade: " + m.getQuantidade());
-            System.out.println("Data: " + m.getData());
-            System.out.println("Descrição: " + m.getDescricao());
-            System.out.println("ID do produto: " + m.getIdProduto());
-            System.out.println("--------------------------");
-        }
-    }
-
-    public void atualizar(MovimentacaoEstoque mov) {
-        String sql = "UPDATE movimentacao_estoque SET tipo = ?, quantidade = ?, data = ?, descricao = ?, id_produto = ? WHERE id_movimentacao = ?";
-        try (Connection conexao = Conexao.getInstancia().conectar();
-             PreparedStatement stmt = conexao.prepareStatement(sql)) {
-
-            stmt.setString(1, mov.getTipo());
-            stmt.setInt(2, mov.getQuantidade());
-            stmt.setDate(3, java.sql.Date.valueOf(mov.getData()));
-            stmt.setString(4, mov.getDescricao());
-            stmt.setInt(5, mov.getIdProduto());
-            stmt.setInt(6, mov.getIdMovimentacao());
-
-            if (stmt.executeUpdate() > 0) {
-                System.out.println("Movimentação atualizada com sucesso!");
-            } else {
-                System.out.println("Movimentação não encontrada.");
-            }
-        } catch (SQLException e) {
-            System.out.println("Erro ao atualizar movimentação: " + e.getMessage());
-        }
     }
 
     public void excluir(int idMovimentacao) {
@@ -127,12 +93,12 @@ public class MovimentacaoEstoqueDAO {
 
             stmt.setInt(1, idMovimentacao);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Movimentação excluída com sucesso!");
+                JOptionPane.showMessageDialog(null, "Movimentação excluída com sucesso!");
             } else {
-                System.out.println("Movimentação não encontrada.");
+                JOptionPane.showMessageDialog(null, "Movimentação não encontrada.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir movimentação: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir a movimentação de estoque.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

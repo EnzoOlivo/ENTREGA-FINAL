@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Produto;
 
 public class ProdutoDAO {
@@ -21,9 +22,9 @@ public class ProdutoDAO {
             stmt.setDouble(4, produto.getValor());
             stmt.setInt(5, produto.getQuantidadeEstoque());
             stmt.executeUpdate();
-            System.out.println("Produto cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Produto cadastrado com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar produto: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cadastrar o produto.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -45,21 +46,9 @@ public class ProdutoDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar produtos: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados dos produtos.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (Produto p : buscarTodos()) {
-            System.out.println("ID: " + p.getIdProduto());
-            System.out.println("Nome: " + p.getNome());
-            System.out.println("Descrição: " + p.getDescricao());
-            System.out.println("Categoria: " + p.getCategoria());
-            System.out.println("Valor: " + p.getValor());
-            System.out.println("Estoque: " + p.getQuantidadeEstoque());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Produto produto) {
@@ -75,12 +64,12 @@ public class ProdutoDAO {
             stmt.setInt(6, produto.getIdProduto());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Produto atualizado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Produto atualizado com sucesso!");
             } else {
-                System.out.println("Produto não encontrado.");
+                JOptionPane.showMessageDialog(null, "Produto não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar produto: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar o produto.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -91,12 +80,12 @@ public class ProdutoDAO {
 
             stmt.setInt(1, idProduto);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Produto excluído com sucesso!");
+                JOptionPane.showMessageDialog(null, "Produto excluído com sucesso!");
             } else {
-                System.out.println("Produto não encontrado.");
+                JOptionPane.showMessageDialog(null, "Produto não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir produto (possui movimentações vinculadas): " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir o produto, pois ainda há movimentações de estoque vinculadas a ele.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

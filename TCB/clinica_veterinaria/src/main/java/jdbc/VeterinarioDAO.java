@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Veterinario;
 
 public class VeterinarioDAO {
@@ -21,9 +22,9 @@ public class VeterinarioDAO {
             stmt.setString(4, veterinario.getCrmv());
             stmt.setString(5, veterinario.getEspecialidade());
             stmt.executeUpdate();
-            System.out.println("Veterinário cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Veterinário cadastrado com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar veterinário: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cadastrar o veterinário. Verifique se o CPF já está cadastrado.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -45,21 +46,9 @@ public class VeterinarioDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar veterinários: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados dos veterinários.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (Veterinario v : buscarTodos()) {
-            System.out.println("ID: " + v.getIdVeterinario());
-            System.out.println("Nome: " + v.getNome());
-            System.out.println("CPF: " + v.getCpf());
-            System.out.println("Telefone: " + v.getTelefone());
-            System.out.println("CRMV: " + v.getCrmv());
-            System.out.println("Especialidade: " + v.getEspecialidade());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Veterinario veterinario) {
@@ -75,12 +64,12 @@ public class VeterinarioDAO {
             stmt.setInt(6, veterinario.getIdVeterinario());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Veterinário atualizado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Veterinário atualizado com sucesso!");
             } else {
-                System.out.println("Veterinário não encontrado.");
+                JOptionPane.showMessageDialog(null, "Veterinário não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar veterinário: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar os dados do veterinário.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -91,12 +80,12 @@ public class VeterinarioDAO {
 
             stmt.setInt(1, idVeterinario);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Veterinário excluído com sucesso!");
+                JOptionPane.showMessageDialog(null, "Veterinário excluído com sucesso!");
             } else {
-                System.out.println("Veterinário não encontrado.");
+                JOptionPane.showMessageDialog(null, "Veterinário não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir veterinário (possui consultas vinculadas): " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir o veterinário, pois ainda há consultas vinculadas a ele.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

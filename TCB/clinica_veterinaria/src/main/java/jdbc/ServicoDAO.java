@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Servico;
 
 public class ServicoDAO {
@@ -19,9 +20,9 @@ public class ServicoDAO {
             stmt.setString(2, servico.getDescricao());
             stmt.setDouble(3, servico.getValor());
             stmt.executeUpdate();
-            System.out.println("Serviço cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Serviço cadastrado com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar serviço: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cadastrar o serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -41,19 +42,9 @@ public class ServicoDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar serviços: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados dos serviços.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (Servico s : buscarTodos()) {
-            System.out.println("ID: " + s.getIdServico());
-            System.out.println("Nome: " + s.getNome());
-            System.out.println("Descrição: " + s.getDescricao());
-            System.out.println("Valor: " + s.getValor());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Servico servico) {
@@ -67,12 +58,12 @@ public class ServicoDAO {
             stmt.setInt(4, servico.getIdServico());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Serviço atualizado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Serviço atualizado com sucesso!");
             } else {
-                System.out.println("Serviço não encontrado.");
+                JOptionPane.showMessageDialog(null, "Serviço não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar serviço: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar o serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -83,12 +74,12 @@ public class ServicoDAO {
 
             stmt.setInt(1, idServico);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Serviço excluído com sucesso!");
+                JOptionPane.showMessageDialog(null, "Serviço excluído com sucesso!");
             } else {
-                System.out.println("Serviço não encontrado.");
+                JOptionPane.showMessageDialog(null, "Serviço não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir serviço: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir o serviço.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }

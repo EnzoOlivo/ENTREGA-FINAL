@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import javax.swing.JOptionPane;
 import model.Cliente;
 
 public class ClienteDAO {
@@ -21,9 +22,9 @@ public class ClienteDAO {
             stmt.setString(4, cliente.getEmail());
             stmt.setString(5, cliente.getEndereco());
             stmt.executeUpdate();
-            System.out.println("Cliente cadastrado com sucesso!");
+            JOptionPane.showMessageDialog(null, "Cliente cadastrado com sucesso!");
         } catch (SQLException e) {
-            System.out.println("Erro ao cadastrar cliente: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível cadastrar o cliente. Verifique se o CPF já está cadastrado.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -45,21 +46,9 @@ public class ClienteDAO {
                 ));
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao consultar clientes: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Erro ao carregar os dados dos clientes.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
         return lista;
-    }
-
-    public void listar() {
-        for (Cliente cliente : buscarTodos()) {
-            System.out.println("ID: " + cliente.getIdCliente());
-            System.out.println("Nome: " + cliente.getNome());
-            System.out.println("CPF: " + cliente.getCpf());
-            System.out.println("Telefone: " + cliente.getTelefone());
-            System.out.println("Email: " + cliente.getEmail());
-            System.out.println("Endereço: " + cliente.getEndereco());
-            System.out.println("--------------------------");
-        }
     }
 
     public void atualizar(Cliente cliente) {
@@ -75,12 +64,12 @@ public class ClienteDAO {
             stmt.setInt(6, cliente.getIdCliente());
 
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Cliente atualizado com sucesso!");
+                JOptionPane.showMessageDialog(null, "Cliente atualizado com sucesso!");
             } else {
-                System.out.println("Cliente não encontrado.");
+                JOptionPane.showMessageDialog(null, "Cliente não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao atualizar cliente: " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível atualizar os dados do cliente.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 
@@ -91,12 +80,12 @@ public class ClienteDAO {
 
             stmt.setInt(1, idCliente);
             if (stmt.executeUpdate() > 0) {
-                System.out.println("Cliente excluído com sucesso!");
+                JOptionPane.showMessageDialog(null, "Cliente excluído com sucesso!");
             } else {
-                System.out.println("Cliente não encontrado.");
+                JOptionPane.showMessageDialog(null, "Cliente não encontrado.", "Aviso", JOptionPane.WARNING_MESSAGE);
             }
         } catch (SQLException e) {
-            System.out.println("Erro ao excluir cliente (possui pets vinculados): " + e.getMessage());
+            JOptionPane.showMessageDialog(null, "Não foi possível excluir o cliente, pois ainda há pets vinculados a ele.", "Erro", JOptionPane.ERROR_MESSAGE);
         }
     }
 }
